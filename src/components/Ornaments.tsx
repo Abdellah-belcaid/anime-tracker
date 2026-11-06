@@ -38,7 +38,10 @@ export function Kamon({ className = "", spin = true }: { className?: string; spi
 export function ShojiDoors({ delay = 350 }: { delay?: number }) {
   const timing = `1.3s cubic-bezier(0.76, 0, 0.24, 1) ${delay}ms both`;
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 z-40 grid grid-cols-2 motion-reduce:hidden">
+    <div
+      aria-hidden
+      className="calm-hide pointer-events-none absolute inset-0 z-40 grid grid-cols-2 motion-reduce:hidden"
+    >
       <div className="shoji rounded-l-sm border-r-[3px]" style={{ animation: `shoji-left ${timing}` }} />
       <div className="shoji rounded-r-sm border-l-[3px]" style={{ animation: `shoji-right ${timing}` }} />
     </div>
@@ -107,7 +110,7 @@ export function BushidoMarquee() {
       className="group relative overflow-hidden border-y border-line bg-kinu/60 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] py-4"
     >
       <div
-        className="flex w-max group-hover:[animation-play-state:paused]"
+        className="marquee-track flex w-max group-hover:[animation-play-state:paused]"
         style={{ animation: "marquee 48s linear infinite" }}
       >
         {items}

@@ -9,6 +9,7 @@ import { useAiringSync } from "../hooks/useAiringSync";
 import { IconBook, IconCalendar, IconChart, IconCompass, IconHome, IconSearch } from "./Icons";
 import { useLibrary } from "../context/library";
 import { useScrollHide } from "../hooks/useScrollHide";
+import { useRipple } from "../hooks/useRipple";
 import { tap } from "../lib/haptics";
 import { openSearch, rememberSearch } from "../lib/recent";
 import { unwatchedCount } from "../lib/stats";
@@ -76,6 +77,7 @@ export default function Layout() {
   const chromeHidden = useScrollHide();
   const activeTab = NAV.findIndex((n) => (n.end ? location.pathname === n.to : location.pathname.startsWith(n.to)));
   useAiringSync();
+  useRipple();
 
   return (
     <div className="flex min-h-screen flex-col">

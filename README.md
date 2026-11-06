@@ -29,28 +29,30 @@ It runs as a website, and also as an Android app built from the same code. All y
 
 ## Features
 
-| Area                               | What it does                                                                                                                                                                                       | Main files                                                                                                  |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **Franchises** (`/franchise/:id`)  | Seasons, movies, OVAs, spin-offs and recaps of one series grouped on one page, with watch order, overall progress and "where you stopped". Rename, detach, add entries, plan the whole story       | `lib/franchise.ts`, `pages/Franchise.tsx`, `components/FranchiseStrip.tsx`, `components/FranchiseShelf.tsx` |
-| **Recommendations**                | A taste profile learned from your shelf. "For you" on Home; "Fans also watch" and "Same themes" on every anime page; a reason on each card and "Not interested" to teach it                        | `lib/taste.ts`, `components/Recommendations.tsx`                                                            |
-| **Collections**                    | Your own named lists ("Comfort shows"), chosen from the anime page, filtered in the Library                                                                                                        | `components/CollectionPicker.tsx`, `components/CollectionsBar.tsx`                                          |
-| **Up next / This week**            | The next unstarted season of every franchise you've begun; your shows airing in the next 7 days                                                                                                    | `components/HomeSections.tsx`                                                                               |
-| **Home**                           | Hero with shoji doors, a turning crest, seasonal particles and the omikuji. Then a bushidō band, "continue watching", "For you", this season, trending (ranked in kanji), coming soon and classics | `pages/Home.tsx`                                                                                            |
-| **Browse**                         | Search plus filters for type, status, season, year, genre and sort. Filters live in the URL, so searches can be shared or bookmarked                                                               | `pages/Browse.tsx`                                                                                          |
-| **Anime page**                     | Banner, score and rank, next-episode countdown, synopsis, streaming links, trailer, characters, relations and recommendations. Also your shelf panel: status, episodes, score, notes and favourite | `pages/AnimeDetail.tsx`, `components/LibraryPanel.tsx`                                                      |
-| **Schedule**                       | Weekly airing timeline in your local time, with an "only my shows" filter                                                                                                                          | `pages/Schedule.tsx`                                                                                        |
-| **Library**                        | Shelf by status plus favourites and "new episodes", in a grid or list view. Has the import, omikuji and tier list buttons                                                                          | `pages/Library.tsx`                                                                                         |
-| **Journal**                        | Count-up stats, ink calendar heatmap, streak, status and genre breakdowns, score distribution, activity log, and backup/restore                                                                    | `pages/Journal.tsx`, `components/InkHeatmap.tsx`                                                            |
-| **Seal book** (`/stamps`)          | 21 goshuin achievements, stamped as you earn them                                                                                                                                                  | `pages/Stamps.tsx`, `lib/stamps.ts`                                                                         |
-| **Tier list** (`/tiers`)           | Rank your shows S to D by tapping or dragging, then save the board as a PNG                                                                                                                        | `pages/Tiers.tsx`                                                                                           |
-| **Year in review** (`/review`)     | A keepsake card for any year, saved as a PNG                                                                                                                                                       | `pages/Review.tsx`                                                                                          |
-| **Omikuji**                        | Shake the box and a fortune slip picks a show from Plan to watch                                                                                                                                   | `components/Omikuji.tsx`                                                                                    |
-| **Command palette**                | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to pages, your shelf or AniList                                                                                                                  | `components/CommandPalette.tsx`                                                                             |
-| **Import**                         | Bring in a list from an AniList username or a MyAnimeList XML export                                                                                                                               | `components/ImportDialog.tsx`, `lib/importers.ts`                                                           |
-| **New episodes**                   | "新 +2" badges, a red count on the Library tab, and phone notifications in the Android app                                                                                                         | `lib/airing.ts`, `hooks/useAiringSync.ts`                                                                   |
-| **Themes**                         | Light (washi), dark (sumi ink) or auto, switched with an ink-spread circle                                                                                                                         | `context/prefs.tsx`, `components/DisplayMenu.tsx`                                                           |
-| **Backup and restore** (`/backup`) | One-tap backup of the whole notebook, restore with a preview (adds, never deletes), backup reminder, protected erase                                                                               | `pages/Backup.tsx`, `components/BackupNudge.tsx`                                                            |
-| **About** (`/about`)               | Credits, disclaimer, privacy and license                                                                                                                                                           | `pages/About.tsx`                                                                                           |
+| Area                                  | What it does                                                                                                                                                                                       | Main files                                                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Franchises** (`/franchise/:id`)     | Seasons, movies, OVAs, spin-offs and recaps of one series grouped on one page, with watch order, overall progress and "where you stopped". Rename, detach, add entries, plan the whole story       | `lib/franchise.ts`, `pages/Franchise.tsx`, `components/FranchiseStrip.tsx`, `components/FranchiseShelf.tsx` |
+| **Recommendations**                   | A taste profile learned from your shelf. "For you" on Home; "Fans also watch" and "Same themes" on every anime page; a reason on each card and "Not interested" to teach it                        | `lib/taste.ts`, `components/Recommendations.tsx`                                                            |
+| **Collections**                       | Your own named lists ("Comfort shows"), chosen from the anime page, filtered in the Library                                                                                                        | `components/CollectionPicker.tsx`, `components/CollectionsBar.tsx`                                          |
+| **Up next / This week**               | The next unstarted season of every franchise you've begun; your shows airing in the next 7 days                                                                                                    | `components/HomeSections.tsx`                                                                               |
+| **Home**                              | Hero with shoji doors, a turning crest, seasonal particles and the omikuji. Then a bushidō band, "continue watching", "For you", this season, trending (ranked in kanji), coming soon and classics | `pages/Home.tsx`                                                                                            |
+| **Browse**                            | Search plus filters for type, status, season, year, genre and sort. Filters live in the URL, so searches can be shared or bookmarked                                                               | `pages/Browse.tsx`                                                                                          |
+| **Anime page**                        | Banner, score and rank, next-episode countdown, synopsis, streaming links, trailer, characters, relations and recommendations. Also your shelf panel: status, episodes, score, notes and favourite | `pages/AnimeDetail.tsx`, `components/LibraryPanel.tsx`                                                      |
+| **Schedule**                          | Weekly airing timeline in your local time, with an "only my shows" filter                                                                                                                          | `pages/Schedule.tsx`                                                                                        |
+| **Library**                           | Shelf by status plus favourites and "new episodes", in a grid or list view. Has the import, omikuji and tier list buttons                                                                          | `pages/Library.tsx`                                                                                         |
+| **Journal**                           | Count-up stats, ink calendar heatmap, streak, status and genre breakdowns, score distribution, activity log, and backup/restore                                                                    | `pages/Journal.tsx`, `components/InkHeatmap.tsx`                                                            |
+| **Seal book** (`/stamps`)             | 21 goshuin achievements, stamped as you earn them                                                                                                                                                  | `pages/Stamps.tsx`, `lib/stamps.ts`                                                                         |
+| **Tier list** (`/tiers`)              | Rank your shows S to D by tapping or dragging, then save the board as a PNG                                                                                                                        | `pages/Tiers.tsx`                                                                                           |
+| **Year in review** (`/review`)        | A keepsake card for any year, saved as a PNG                                                                                                                                                       | `pages/Review.tsx`                                                                                          |
+| **Omikuji**                           | Shake the box and a fortune slip picks a show from Plan to watch                                                                                                                                   | `components/Omikuji.tsx`                                                                                    |
+| **Command palette**                   | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to pages, your shelf or AniList                                                                                                                  | `components/CommandPalette.tsx`                                                                             |
+| **Import**                            | Bring in a list from an AniList username or a MyAnimeList XML export                                                                                                                               | `components/ImportDialog.tsx`, `lib/importers.ts`                                                           |
+| **New episodes**                      | "新 +2" badges, a red count on the Library tab, and phone notifications in the Android app                                                                                                         | `lib/airing.ts`, `hooks/useAiringSync.ts`                                                                   |
+| **Themes**                            | Light (washi), dark (sumi ink) or auto, switched with an ink-spread circle                                                                                                                         | `context/prefs.tsx`, `components/DisplayMenu.tsx`                                                           |
+| **Settings and themes** (`/settings`) | Six hand-made themes, each with a light and a dark side (Washi, Sakura, Matcha, Aizome, Kitsunebi, Yuki) plus Seasonal; light/dark/auto; Full or Calm motion; particles; alerts                    | `pages/Settings.tsx`, `styles/palettes.css`, `lib/palettes.ts`, `context/prefs.tsx`                         |
+| **Tonight**                           | Pick how much time you have and a mood; three suggestions from your shelf first, then AniList                                                                                                      | `components/Tonight.tsx`                                                                                    |
+| **Backup and restore** (`/backup`)    | One-tap backup of the whole notebook, restore with a preview (adds, never deletes), backup reminder, protected erase                                                                               | `pages/Backup.tsx`, `components/BackupNudge.tsx`                                                            |
+| **About** (`/about`)                  | Credits, disclaimer, privacy and license                                                                                                                                                           | `pages/About.tsx`                                                                                           |
 
 ---
 
@@ -212,16 +214,43 @@ Open it from the moon/sun menu → **Backup and restore**, from the Journal, or 
 - **Erase this notebook**: wipes the device after you type `erase` to confirm.
 - **Moving to a new phone**: save a backup on the old one, install the APK on the new one, then Restore.
 
+### Settings and themes 設定
+
+Open it from the moon/sun menu → **All settings**, or by searching "settings".
+
+- **Theme**: six palettes, each designed with a light and a dark side. Tap a card (it's a live preview) and the new look spreads across the app from your finger.
+
+  | Theme              | Light                                                                   | Dark                              | Particles         |
+  | ------------------ | ----------------------------------------------------------------------- | --------------------------------- | ----------------- |
+  | 和紙 **Washi**     | Warm paper, sumi ink, vermilion                                         | Black paper, red ink              | Follow the season |
+  | 桜 **Sakura**      | Blossom pink on rose paper                                              | Plum night                        | Sakura petals     |
+  | 抹茶 **Matcha**    | Tea green and bamboo                                                    | Deep forest                       | Fireflies         |
+  | 藍染 **Aizome**    | Indigo dye                                                              | Night sky with a gold moon accent | Gold fireflies    |
+  | 狐火 **Kitsunebi** | Amber lanterns                                                          | Fox fire on dark wood             | Maple leaves      |
+  | 雪 **Yuki**        | Fresh snow, ice blue                                                    | Winter night                      | Snow              |
+  | 季節 **Seasonal**  | Sakura in spring, Matcha in summer, Kitsunebi in autumn, Yuki in winter |                                   |                   |
+
+- **Light or dark**: Light 昼, Dark 夜 or Auto 自動 (follows your device).
+- **Motion**: **Full 動** (katana page cuts, particles, shoji doors, tilting posters, every flourish) or **Calm 静** (quiet fades only; feedback such as stamps and progress stays). Your device's "reduce motion" setting is always respected too.
+- **Particles** on the home page, on or off.
+- **Notifications** (Android app): new-episode alerts.
+- **Your data**: shortcuts to Backup and to Import.
+- **About**: the app version, credits and privacy.
+
+### Tonight 今夜
+
+"What to watch tonight?" from the home page, or **今夜 Tonight** on the Library. Choose **how much time you have** (20 minutes, about an hour, movie night) and a **mood** (Laugh 笑, Thrill 燃, Feel 泣, Unwind 癒, Think 謎, or Surprise me). You get three picks with a reason:
+
+- **From your shelf first**: the show you're watching ("2 episodes fit · you're on ep 5 · 新 3 new"), then your plans. Movie night also suggests binging the show you're on.
+- **Then from AniList**: highly rated, finished anime in that mood and format (movies for movie night), ranked by your taste.
+
 ### Display menu (moon/sun button)
 
-- **Theme**: Light 昼 (washi paper), Dark 夜 (sumi ink) or Auto 自動 (follows your device). Switching spreads the new theme out from where you tapped.
-- **Seasonal particles** on/off.
-- **New-episode alerts** (in the Android app).
-- **Backup and restore**.
+A quick menu: **Mode** (Light / Dark / Auto), a row of **theme swatches** (tap to switch), **All settings**, and **Backup and restore**.
 
 ### Motion and feel
 
-Pages change with a 居合 **katana-slash** wipe, posters **morph** into the anime page, sections fade in as you scroll, posters tilt and gleam on hover, and taps give a short **vibration** in the Android app. Everything respects your device's **Reduce motion** setting.
+Pages change with a 居合 **katana-slash** wipe, posters **morph** into the anime page, sections fade in as you scroll, posters tilt and gleam on hover, and taps give a short **vibration** in the Android app. Every press on a button leaves a small **ink ripple**, and the home hero has two slowly drifting glows in the theme's colour. Everything respects your device's **Reduce motion** setting and the app's **Calm** motion setting.
 
 ### About 紹介
 
@@ -268,6 +297,7 @@ To publish later, create an empty repository on GitHub, then `git remote add ori
 | `npm run android:sync` | Build the site and copy it into `android/`                     |
 | `npm run android:open` | Open the Android project in Android Studio                     |
 | `npm run android:apk`  | Build the site, sync it and build a **debug APK**              |
+| `npm run release`      | **Signed release APK** in one command (see Android → Release)  |
 
 ---
 
@@ -458,10 +488,16 @@ Manual fixes, for when AniList's links are incomplete (for example FMA 2003 ↔ 
 
 ### Preferences and theming
 
-- `context/prefs.tsx` stores `{ theme: "light" | "dark" | "system", petals: boolean, alerts: boolean }` in localStorage under `kiroku:prefs`. `petals` controls all the seasonal particles; the name is kept so older saves still load.
-- The resolved theme is written to `<html data-theme="…">`. `index.html` has a tiny inline script that does the same **before first paint**, to avoid a flash. Keep the two in sync.
+- **Palettes**: colour values live in `src/styles/palettes.css`. Every palette is a block `[data-palette="id"] { … }` plus a dark block `[data-theme="dark"][data-palette="id"], [data-theme="dark"] [data-palette="id"] { … }`. A palette only redefines the paper/ink tokens (`washi`, `kinu`, `paper`, `line`, `sumi`, `sumi-2`, `mute`), the accent (`shu`, `shu-soft`), the particle colour (`sakura`) and `--palette-glow`. Status colours (ai, matcha, kincha, nezumi) never change, so meaning stays the same. Because the selectors aren't tied to `:root`, any element can show another palette: the Settings previews are just `<div data-palette="sakura">`.
+- **Metadata** (name, kanji, mood, particles, seasonal mapping) is in `lib/palettes.ts` (`PALETTES`, `resolvePalette`, `particlesFor`).
+- **Adding a theme**: add both CSS blocks to `palettes.css`, add an entry to `PALETTES`, add its id to `PaletteId`, and, if it should be seasonal, update `BY_SEASON` and the month list in `index.html`.
+- **Motion**: `data-motion="calm"` on `<html>` hides `.calm-hide` elements (particles, shoji doors, hero glows), stops `.marquee-track`, removes `.tilt`/`.gleam`, makes page changes a quick fade, and makes `KatanaSlash` / `useTilt` bail out.
+- **Ripple**: `hooks/useRipple.ts` is one global `pointerdown` listener that adds a `.ripple` span to any `.btn` or `[data-ripple]` element (which must be `relative overflow-hidden`).
+
+- `context/prefs.tsx` stores `{ theme, palette, motion, petals, alerts }` in localStorage under `kiroku:prefs` and writes `data-theme`, `data-palette` and `data-motion` on `<html>`. `petals` controls all the seasonal particles; the name is kept so older saves still load.
+- `index.html` has a tiny inline script that applies theme, palette (including Seasonal) and motion **before first paint**, to avoid a flash. Keep it in sync with `prefs.tsx` and `lib/palettes.ts`.
 - Dark mode works by redefining the colour tokens under `:root[data-theme="dark"]` in `index.css`, so every Tailwind class adapts automatically. `dark:` variants work too, through `@custom-variant`.
-- **Theme switch animation:** the View Transitions API with a `clip-path` circle that grows from the click point. `html.theme-switch` turns off the page-cut animation for that transition.
+- **Theme switch animation:** `spread()` in `prefs.tsx` uses the View Transitions API with a `clip-path` circle that grows from the tap point, for both mode and palette changes. `html.theme-switch` turns off the page-cut animation for that transition.
 - On Android, the status bar icon style follows the theme (`SystemBars.setStyle`).
 
 ### Routing and page transitions
@@ -565,9 +601,40 @@ Drive layout: `Personal/Kiroku/APK` (APKs), `Personal/Kiroku/Backups`, `Personal
 
 How Claude uploads it (for future sessions): the Drive connector can only send small text files and can only see files it created itself, so it **can't** upload or verify a 5 MB APK. Instead, Claude in Chrome (your signed-in Chrome) opens the APK folder, adds a temporary file input, sends the APK in about 1.4 MB pieces (the extension's per-call limit), rebuilds the exact file in the page (checked against the SHA-256 of the local file), and drops it onto Drive's folder view. The upload is verified in the Drive web UI ("1 upload complete" and the file listed with its size).
 
-### Release / signed APK (optional, for sharing or the Play Store)
+### Release builds: `npm run release`
 
-Open the project with `npm run android:open`, then **Build → Generate Signed App Bundle / APK** and create a keystore. **Keep the keystore safe**, because updates must be signed with the same key. Don't commit it.
+```bash
+npm run release            # 1.3.0 → 1.3.1
+npm run release -- minor   # 1.3.0 → 1.4.0
+npm run release -- major   # 1.3.0 → 2.0.0
+npm run release -- none    # rebuild the current version
+```
+
+`scripts/release.mjs` does the following:
+
+1. Bumps the version in `package.json` and `android/app/build.gradle` (`versionName` plus `versionCode + 1`).
+2. Runs `npm run check`.
+3. Builds the site and runs `cap sync`.
+4. Runs `gradlew assembleRelease`, signed with your release key.
+5. Verifies the signature with `apksigner`.
+6. Copies the result to `releases/kiroku-<version>-release.apk` and prints its SHA-256.
+
+If the environment variable `KIROKU_DRIVE_DIR` points to a Google Drive for desktop folder (for example `G:\My Drive\Personal\Kiroku\APK`), the APK is copied there too.
+
+**The signing key** (`android/keystore/kiroku-release.jks` + `android/keystore.properties`, which holds the password) is git-ignored on purpose. **Back up both files somewhere private** (for example an encrypted USB drive or a password manager's file vault). Every future update must be signed with the same key: if it's lost, the phone won't accept updates, and you'd have to uninstall, which wipes the app's data unless you have a backup.
+
+**Moving from the debug app to the release app (once):** the release APK is signed with a different key than the old debug builds, so Android won't install it over them.
+
+1. In the old app, go to **Backup → Save a backup** and save it to Drive.
+2. Uninstall the old Kiroku.
+3. Install `kiroku-<version>-release.apk`.
+4. Go to **Backup → Restore**.
+
+From then on, every release installs over the previous one and keeps your data.
+
+### Release / signed APK by hand (optional, for the Play Store)
+
+`npm run release` already produces a signed APK. For the Play Store you'd need an App Bundle: open the project with `npm run android:open`, then **Build → Generate Signed App Bundle** with the same keystore. **Keep the keystore safe**, because updates must be signed with the same key. Don't commit it.
 
 ### Native details
 
@@ -590,19 +657,21 @@ It's a static site. Vercel, Netlify and Cloudflare Pages all work with: build co
 
 ## Common edits
 
-| I want to…                     | Edit                                                                                                                                   |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Change colours or fonts        | `src/index.css` (`@theme` and the `:root[data-theme="dark"]` block). Fonts are in `index.html`                                         |
-| Add a page                     | Create `src/pages/X.tsx`, add a route in `App.tsx`, and optionally add it to `NAV` in `Layout.tsx` and `PAGES` in `CommandPalette.tsx` |
-| Add a seal                     | `src/lib/stamps.ts`, plus `lib/stats.ts` if it needs a new number                                                                      |
-| Add an omikuji fortune         | `FORTUNES` in `components/Omikuji.tsx` (weights are relative)                                                                          |
-| Change what Home shows         | `HOME_QUERY` in `api/queries.ts` and `pages/Home.tsx`                                                                                  |
-| Fetch a new AniList field      | Add it to the `CARD` fragment, `RawMedia`, `toAnime` and the `Anime` type                                                              |
-| Store a new per-show field     | Add an optional field to `LibraryEntry` (bump the Dexie version only if it needs an index) and write it in `db/library.ts`             |
-| Change the airing refresh rate | `SYNC_EVERY_MS` in `lib/airing.ts`                                                                                                     |
-| Tune franchise grouping        | `TRAVERSE` / `LEAF` / `STRENGTH` and `kindOf` in `lib/franchise.ts`                                                                    |
-| Tune recommendations           | `STATUS_WEIGHT`, `entryWeight` and `rankScore` in `lib/taste.ts`; filters in `DISCOVER_QUERY`                                          |
-| Change the particle season     | `BY_SEASON` in `components/Particles.tsx`                                                                                              |
+| I want to…                           | Edit                                                                                                                                   |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Change colours or fonts              | `src/index.css` (`@theme` and the `:root[data-theme="dark"]` block). Fonts are in `index.html`                                         |
+| Add a page                           | Create `src/pages/X.tsx`, add a route in `App.tsx`, and optionally add it to `NAV` in `Layout.tsx` and `PAGES` in `CommandPalette.tsx` |
+| Add a seal                           | `src/lib/stamps.ts`, plus `lib/stats.ts` if it needs a new number                                                                      |
+| Add an omikuji fortune               | `FORTUNES` in `components/Omikuji.tsx` (weights are relative)                                                                          |
+| Change what Home shows               | `HOME_QUERY` in `api/queries.ts` and `pages/Home.tsx`                                                                                  |
+| Fetch a new AniList field            | Add it to the `CARD` fragment, `RawMedia`, `toAnime` and the `Anime` type                                                              |
+| Store a new per-show field           | Add an optional field to `LibraryEntry` (bump the Dexie version only if it needs an index) and write it in `db/library.ts`             |
+| Change the airing refresh rate       | `SYNC_EVERY_MS` in `lib/airing.ts`                                                                                                     |
+| Add or change a theme                | `styles/palettes.css` + `PALETTES` in `lib/palettes.ts` (see Preferences and theming)                                                  |
+| Change Tonight's moods or time slots | `MOODS` / `TIMES` in `components/Tonight.tsx`                                                                                          |
+| Tune franchise grouping              |                                                                                                                                        | `TRAVERSE` / `LEAF` / `STRENGTH` and `kindOf` in `lib/franchise.ts` |
+| Tune recommendations                 | `STATUS_WEIGHT`, `entryWeight` and `rankScore` in `lib/taste.ts`; filters in `DISCOVER_QUERY`                                          |
+| Change the particle season           | `BY_SEASON` in `components/Particles.tsx`                                                                                              |
 
 ---
 

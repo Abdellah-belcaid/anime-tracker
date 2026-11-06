@@ -128,6 +128,16 @@ query ($genres: [String], $tags: [String], $exclude: [Int], $page: Int) {
 }
 ${CARD}`;
 
+/** "Tonight" fallback: well-rated anime of a format and mood (genres), skipping what you already have. */
+export const TONIGHT_QUERY = `
+query ($genres: [String], $formats: [MediaFormat], $exclude: [Int]) {
+  Page(perPage: 20) {
+    media(type: ANIME, isAdult: false, genre_in: $genres, format_in: $formats, id_not_in: $exclude,
+          status: FINISHED, averageScore_greater: 72, popularity_greater: 15000, sort: [SCORE_DESC]) { ...card }
+  }
+}
+${CARD}`;
+
 // ── Raw shapes ───────────────────────────────────────────────────────
 
 interface RawDate {

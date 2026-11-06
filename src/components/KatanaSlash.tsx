@@ -16,7 +16,7 @@ export default function KatanaSlash() {
   useLayoutEffect(() => {
     if (previous.current === pathname) return;
     previous.current = pathname;
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || document.documentElement.dataset.motion === "calm") return;
     // Match the wipe's slant: its edge moves 25% of the width over the full height.
     setCut((c) => ({ id: (c?.id ?? 0) + 1, angle: Math.atan2(0.25 * window.innerWidth, window.innerHeight) }));
     // Only page changes cut, not filter/query changes on the same page.

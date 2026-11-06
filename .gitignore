@@ -27,3 +27,7 @@ releases
 
 # Claude Code local-only settings
 .claude/settings.local.json
+
+# Release signing (secret, never commit; back it up somewhere safe)
+android/keystore/
+android/keystore.properties

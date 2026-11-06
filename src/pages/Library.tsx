@@ -7,6 +7,7 @@ import { CardGrid } from "../components/AnimeCard";
 import { EntryRow, NewBadge, ProgressBar } from "../components/LibraryControls";
 import { unwatchedCount } from "../lib/stats";
 import Omikuji from "../components/Omikuji";
+import Tonight from "../components/Tonight";
 import ImportDialog from "../components/ImportDialog";
 import FranchiseShelf from "../components/FranchiseShelf";
 import CollectionsBar from "../components/CollectionsBar";
@@ -104,6 +105,7 @@ export default function Library() {
   const [filter, setFilter] = useState("");
   const [view, setView] = useState<ShelfView>(readView);
   const [omikuji, setOmikuji] = useState(false);
+  const [tonight, setTonight] = useState(() => new URLSearchParams(location.search).has("tonight"));
   const [importing, setImporting] = useState(false);
 
   function changeView(v: ShelfView) {
@@ -178,6 +180,9 @@ export default function Library() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button onClick={() => setTonight(true)} className="btn btn-shu">
+            <span className="font-serif">今夜</span> Tonight
+          </button>
           <button onClick={() => setOmikuji(true)} className="btn btn-line">
             <span className="font-serif">籤</span> Omikuji
           </button>
@@ -195,6 +200,7 @@ export default function Library() {
       <div className="mt-6">
         <BackupNudge />
       </div>
+      {tonight && <Tonight onClose={() => setTonight(false)} />}
       {omikuji && <Omikuji onClose={() => setOmikuji(false)} />}
       {importing && <ImportDialog onClose={() => setImporting(false)} />}
 

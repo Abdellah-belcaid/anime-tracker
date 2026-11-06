@@ -1,11 +1,8 @@
 import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { usePrefs } from "../context/prefs";
-import { currentSeason } from "../lib/format";
+import { particlesFor, type ParticleKind } from "../lib/palettes";
 
-type Kind = "sakura" | "fireflies" | "momiji" | "snow";
-
-/** Which particles drift through the hero, by the real-world season. */
-const BY_SEASON: Record<string, Kind> = { spring: "sakura", summer: "fireflies", fall: "momiji", winter: "snow" };
+type Kind = ParticleKind;
 
 const SHAPES: Record<Exclude<Kind, "fireflies">, (color: string) => ReactNode> = {
   sakura: (c) => <path d="M10 19C4 14 3 8 7 2.5l3 2.8 3-2.8c4 5.5 3 11.5-3 16.5z" fill={c} />,
@@ -13,16 +10,22 @@ const SHAPES: Record<Exclude<Kind, "fireflies">, (color: string) => ReactNode> =
   snow: (c) => <circle cx="10" cy="10" r="5" fill={c} />,
 };
 
+/** Colours come from the active palette (--color-sakura is each theme's particle colour). */
 const COLORS: Record<Kind, string[]> = {
-  sakura: ["var(--color-sakura)"],
+  sakura: ["var(--color-sakura)", "color-mix(in srgb, var(--color-sakura) 75%, var(--color-shu))"],
   momiji: ["var(--color-shu)", "var(--color-kincha)", "color-mix(in srgb, var(--color-shu) 60%, var(--color-kincha))"],
-  snow: ["color-mix(in srgb, var(--color-mute) 45%, transparent)"],
-  fireflies: ["var(--color-kincha)"],
+  snow: [
+    "color-mix(in srgb, var(--color-sakura) 80%, transparent)",
+    "color-mix(in srgb, var(--color-mute) 45%, transparent)",
+  ],
+  fireflies: ["var(--color-sakura)", "var(--palette-glow, var(--color-kincha))"],
 };
 
 /** 季 Seasonal particles behind the home hero. Off via Display settings or reduced motion. */
-export default function Particles({ kind = BY_SEASON[currentSeason().key] }: { kind?: Kind }) {
-  const { petals: on } = usePrefs();
+export default function Particles({ kind: forced }: { kind?: Kind }) {
+  const { petals: on, activePalette } = usePrefs();
+  // Each theme brings its own particles (Washi follows the season).
+  const kind = forced ?? particlesFor(activePalette);
   const count = kind === "fireflies" ? 18 : 14;
 
   const items = useMemo(
@@ -45,7 +48,7 @@ export default function Particles({ kind = BY_SEASON[currentSeason().key] }: { k
   if (!on) return null;
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
+    <div aria-hidden className="calm-hide pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
       {items.map((p, i) =>
         kind === "fireflies" ? (
           <span

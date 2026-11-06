@@ -12,6 +12,7 @@ import Journal from "./pages/Journal";
 import About from "./pages/About";
 import Stamps from "./pages/Stamps";
 import Backup from "./pages/Backup";
+import Settings from "./pages/Settings";
 import Franchise from "./pages/Franchise";
 import Tiers from "./pages/Tiers";
 import Review from "./pages/Review";
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: "franchise/:id", element: <Franchise /> },
       { path: "stamps", element: <Stamps /> },
       { path: "backup", element: <Backup /> },
+      { path: "settings", element: <Settings /> },
       { path: "tiers", element: <Tiers /> },
       { path: "review", element: <Review /> },
       { path: "about", element: <About /> },

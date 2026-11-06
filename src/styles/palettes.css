@@ -1,0 +1,182 @@
+/*
+ * 色 Palettes — every theme in light and dark.
+ *
+ * Applied with data-palette on <html> (whole app) or on any element (the previews in Settings).
+ * Each palette only redefines the paper/ink tokens, the accent (shu) and the particle colour (sakura);
+ * status colours (ai, matcha, kincha, nezumi) stay the same so meaning never changes.
+ * Order matters: the dark block of a palette must come after its light block.
+ */
+
+/* 和紙 Washi & Shu — paper, sumi ink, vermilion (the original) */
+[data-palette="washi"] {
+  --color-washi: #f7f4ee;
+  --color-kinu: #fcfaf6;
+  --color-paper: #efe9dd;
+  --color-line: #e4ddcf;
+  --color-sumi: #22201c;
+  --color-sumi-2: #4d4840;
+  --color-mute: #8c857a;
+  --color-shu: #c8442c;
+  --color-shu-soft: #f6e4dd;
+  --color-sakura: #e9b9bc;
+  --palette-glow: #c8442c;
+}
+[data-theme="dark"][data-palette="washi"],
+[data-theme="dark"] [data-palette="washi"] {
+  --color-washi: #14120f;
+  --color-kinu: #1b1915;
+  --color-paper: #24211c;
+  --color-line: #322e27;
+  --color-sumi: #ede6d8;
+  --color-sumi-2: #c3bbab;
+  --color-mute: #8d8577;
+  --color-shu: #e5604a;
+  --color-shu-soft: #3a1d17;
+  --color-sakura: #c48a8f;
+  --palette-glow: #e5604a;
+}
+
+/* 桜 Sakura — blossom pink on soft rose paper; a plum night */
+[data-palette="sakura"] {
+  --color-washi: #fbf5f4;
+  --color-kinu: #fffafa;
+  --color-paper: #f5e7e8;
+  --color-line: #eed8dc;
+  --color-sumi: #3a2830;
+  --color-sumi-2: #5f4650;
+  --color-mute: #9b8189;
+  --color-shu: #d1557a;
+  --color-shu-soft: #fbe3ea;
+  --color-sakura: #f2aec2;
+  --palette-glow: #f28fb0;
+}
+[data-theme="dark"][data-palette="sakura"],
+[data-theme="dark"] [data-palette="sakura"] {
+  --color-washi: #1a1116;
+  --color-kinu: #22171d;
+  --color-paper: #2d1f27;
+  --color-line: #3d2a34;
+  --color-sumi: #f6e6eb;
+  --color-sumi-2: #d8bfc8;
+  --color-mute: #a1878f;
+  --color-shu: #f0809e;
+  --color-shu-soft: #3e1d29;
+  --color-sakura: #e48ba6;
+  --palette-glow: #f0809e;
+}
+
+/* 抹茶 Matcha — tea green, bamboo, gold dust */
+[data-palette="matcha"] {
+  --color-washi: #f3f3ea;
+  --color-kinu: #fafaf4;
+  --color-paper: #e7e9d9;
+  --color-line: #dcdfc9;
+  --color-sumi: #20251b;
+  --color-sumi-2: #444b3b;
+  --color-mute: #848b76;
+  --color-shu: #5c7d34;
+  --color-shu-soft: #e3ecd4;
+  --color-sakura: #b9cf7a;
+  --palette-glow: #8fb35a;
+}
+[data-theme="dark"][data-palette="matcha"],
+[data-theme="dark"] [data-palette="matcha"] {
+  --color-washi: #11140e;
+  --color-kinu: #181c14;
+  --color-paper: #21271b;
+  --color-line: #2d3525;
+  --color-sumi: #e7ead9;
+  --color-sumi-2: #c2c8b1;
+  --color-mute: #8c937e;
+  --color-shu: #a9c97a;
+  --color-shu-soft: #253019;
+  --color-sakura: #cfe38f;
+  --palette-glow: #a9c97a;
+}
+
+/* 藍染 Aizome — indigo dye by day, a gold moon over Tokyo by night */
+[data-palette="aizome"] {
+  --color-washi: #f2f4f8;
+  --color-kinu: #fafbfd;
+  --color-paper: #e4e9f2;
+  --color-line: #d5dce9;
+  --color-sumi: #131f37;
+  --color-sumi-2: #384866;
+  --color-mute: #7a869c;
+  --color-shu: #264a8a;
+  --color-shu-soft: #dce5f5;
+  --color-sakura: #a9bfe6;
+  --palette-glow: #3f6fc4;
+}
+[data-theme="dark"][data-palette="aizome"],
+[data-theme="dark"] [data-palette="aizome"] {
+  --color-washi: #0b111e;
+  --color-kinu: #111a2b;
+  --color-paper: #192338;
+  --color-line: #243049;
+  --color-sumi: #e3e9f5;
+  --color-sumi-2: #b8c3d9;
+  --color-mute: #7d89a3;
+  --color-shu: #ebb64e;
+  --color-shu-soft: #2f2611;
+  --color-sakura: #f0cd78;
+  --palette-glow: #ebb64e;
+}
+
+/* 狐火 Kitsunebi — fox fire: amber lanterns, autumn evenings */
+[data-palette="kitsune"] {
+  --color-washi: #f8f1e6;
+  --color-kinu: #fffaf1;
+  --color-paper: #f0e1cc;
+  --color-line: #e7d2b6;
+  --color-sumi: #2a1e13;
+  --color-sumi-2: #5a432e;
+  --color-mute: #9a8166;
+  --color-shu: #d2601f;
+  --color-shu-soft: #fbe1cd;
+  --color-sakura: #e9964a;
+  --palette-glow: #f08a3c;
+}
+[data-theme="dark"][data-palette="kitsune"],
+[data-theme="dark"] [data-palette="kitsune"] {
+  --color-washi: #150e09;
+  --color-kinu: #1d140d;
+  --color-paper: #281c12;
+  --color-line: #382719;
+  --color-sumi: #f5e6d2;
+  --color-sumi-2: #d8c0a3;
+  --color-mute: #a48b70;
+  --color-shu: #ff8a3d;
+  --color-shu-soft: #3c2110;
+  --color-sakura: #ff9d4d;
+  --palette-glow: #ff7a2a;
+}
+
+/* 雪 Yuki — fresh snow, ice-blue shadows */
+[data-palette="yuki"] {
+  --color-washi: #f5f8fa;
+  --color-kinu: #ffffff;
+  --color-paper: #e9eef2;
+  --color-line: #dbe3e9;
+  --color-sumi: #1c2329;
+  --color-sumi-2: #47525c;
+  --color-mute: #89949e;
+  --color-shu: #2f86a3;
+  --color-shu-soft: #d9eff6;
+  --color-sakura: #b7d2e0;
+  --palette-glow: #58b4d4;
+}
+[data-theme="dark"][data-palette="yuki"],
+[data-theme="dark"] [data-palette="yuki"] {
+  --color-washi: #0e1316;
+  --color-kinu: #141b20;
+  --color-paper: #1c252c;
+  --color-line: #27323b;
+  --color-sumi: #e7eef3;
+  --color-sumi-2: #bac6cf;
+  --color-mute: #83919c;
+  --color-shu: #7ccbe1;
+  --color-shu-soft: #14323c;
+  --color-sakura: #d3e8f1;
+  --palette-glow: #7ccbe1;
+}

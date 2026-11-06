@@ -15,6 +15,7 @@ import { ErrorState, SectionHeader } from "../components/States";
 import { IconArrowRight, IconSearch, IconShuffle, IconStar } from "../components/Icons";
 import Particles from "../components/Particles";
 import Omikuji from "../components/Omikuji";
+import Tonight from "../components/Tonight";
 import { BushidoMarquee, Kamon, KatanaDivider, ShojiDoors } from "../components/Ornaments";
 
 function Hero({ season }: { season: Anime[] }) {
@@ -23,6 +24,7 @@ function Hero({ season }: { season: Anime[] }) {
   const [q, setQ] = useState("");
   const [rolling, setRolling] = useState(false);
   const [omikuji, setOmikuji] = useState(false);
+  const [tonight, setTonight] = useState(false);
   const s = currentSeason();
 
   const picks = useMemo(() => season.slice(0, 3), [season]);
@@ -53,7 +55,17 @@ function Hero({ season }: { season: Anime[] }) {
   return (
     <section className="relative overflow-hidden">
       <div className="seigaiha pointer-events-none absolute right-0 bottom-0 h-64 w-full [mask-image:linear-gradient(to_top,black,transparent)] opacity-40" />
-      <div className="pointer-events-none absolute top-24 -right-24 h-[28rem] w-[28rem] rounded-full bg-shu/[0.06] blur-2xl" />
+      {/* Two slow, drifting glows in the theme's colour: the hero breathes without moving the content. */}
+      <div aria-hidden className="calm-hide pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute top-10 -right-24 h-[30rem] w-[30rem] rounded-full opacity-[0.13] blur-3xl"
+          style={{ background: "var(--palette-glow, var(--color-shu))", animation: "drift 22s ease-in-out infinite" }}
+        />
+        <div
+          className="absolute -bottom-32 left-[-10%] h-[24rem] w-[24rem] rounded-full opacity-[0.08] blur-3xl"
+          style={{ background: "var(--color-sakura)", animation: "drift 28s ease-in-out -9s infinite reverse" }}
+        />
+      </div>
       <span
         aria-hidden
         className="pointer-events-none absolute -bottom-16 -left-10 animate-fade-in font-serif text-[18rem] leading-none text-transparent opacity-60 select-none sm:text-[26rem]"
@@ -63,6 +75,7 @@ function Hero({ season }: { season: Anime[] }) {
       </span>
       <Particles />
       {omikuji && <Omikuji onClose={() => setOmikuji(false)} />}
+      {tonight && <Tonight onClose={() => setTonight(false)} />}
 
       <div className="shell relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-24">
         <div className="animate-fade-up">
@@ -118,6 +131,12 @@ function Hero({ season }: { season: Anime[] }) {
               className="inline-flex items-center gap-2 text-sumi-2 transition hover:text-shu"
             >
               <span className="font-serif">籤</span> Draw a fortune
+            </button>
+            <button
+              onClick={() => setTonight(true)}
+              className="inline-flex items-center gap-2 text-sumi-2 transition hover:text-shu"
+            >
+              <span className="font-serif">今夜</span> What to watch tonight
             </button>
             <Link to="/browse" className="inline-flex items-center gap-2 text-sumi-2 transition hover:text-shu">
               Browse everything <IconArrowRight size={15} />

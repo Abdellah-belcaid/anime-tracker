@@ -6,7 +6,8 @@ const MAX_DEG = 7;
 /** Pointer handlers that tilt an element with the `.tilt` class towards the cursor (mouse only). */
 export function useTilt() {
   const onPointerMove = useCallback((e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
+    if (e.pointerType !== "mouse" || prefersReducedMotion() || document.documentElement.dataset.motion === "calm")
+      return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
