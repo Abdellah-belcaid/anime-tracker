@@ -201,9 +201,10 @@ function RankedList({ items }: { items: Anime[] }) {
           >
             <span
               title={`#${i + 1}`}
-              className="w-10 text-center font-serif text-3xl leading-none text-sumi/25 transition group-hover:text-shu"
+              className="w-10 text-center font-serif text-3xl leading-none text-sumi/45 transition group-hover:text-shu"
             >
               {kanjiNumber(i + 1)}
+              <span className="mt-1 block font-sans text-[0.6rem] text-mute tabular-nums">#{i + 1}</span>
             </span>
             <img
               src={a.imageMd}
@@ -282,7 +283,7 @@ export default function Home() {
       <Hero season={lists?.season ?? []} />
       <BushidoMarquee />
 
-      <div className="shell mt-20 space-y-20">
+      <div className="shell mt-12 space-y-14 sm:mt-20 sm:space-y-20">
         {continuing.length > 0 && (
           <section className="reveal">
             <SectionHeader

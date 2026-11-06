@@ -47,9 +47,10 @@ export default function Modal({
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
+        style={sheet ? { paddingBottom: "calc(var(--sab) + 1.5rem)" } : undefined}
         className={`relative w-full outline-none ${
           sheet
-            ? "safe-bottom animate-[sheet-up_0.4s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-3xl sm:animate-pop sm:rounded-3xl"
+            ? "animate-[sheet-up_0.4s_cubic-bezier(0.22,1,0.36,1)_both] rounded-t-3xl sm:animate-pop sm:rounded-3xl"
             : "animate-pop"
         } ${bare ? "" : `${sheet ? "" : "rounded-3xl"} border border-line bg-kinu p-6 shadow-[0_40px_90px_-30px_rgb(34_32_28/0.45)] sm:p-8`} ${className}`}
       >

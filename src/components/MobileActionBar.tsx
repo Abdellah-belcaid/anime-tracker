@@ -33,9 +33,7 @@ export default function MobileActionBar({ anime }: { anime: Anime }) {
     <>
       <div
         className={`fixed inset-x-3 z-30 transition-[bottom] duration-300 md:hidden ${
-          hidden
-            ? "bottom-[calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom))+0.75rem)]"
-            : "bottom-[calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom))+5.25rem)]"
+          hidden ? "bottom-[calc(var(--sab)+0.75rem)]" : "bottom-[calc(var(--sab)+5.25rem)]"
         }`}
       >
         <div className="flex animate-[sheet-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both] items-center gap-2 rounded-2xl border border-line/80 bg-kinu/95 p-2 shadow-[0_18px_40px_-16px_rgb(34_32_28/0.5)] backdrop-blur-xl">

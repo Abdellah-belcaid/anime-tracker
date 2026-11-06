@@ -360,6 +360,16 @@ html.theme-switch::view-transition-new(root) {
   }
 }
 
+/*
+ * Phone system bars (status bar, gesture / 3-button navigation).
+ * The Android app injects --safe-area-inset-*; browsers fall back to env(). Use --sat / --sab everywhere,
+ * and set bottom spacing with inline styles or arbitrary values so no utility (pb-2, p-6…) can override it.
+ */
+:root {
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -396,10 +406,7 @@ html.theme-switch::view-transition-new(root) {
   }
   /* Room for phone status / gesture bars. The Android app injects --safe-area-inset-*; browsers use env(). */
   .safe-top {
-    padding-top: var(--safe-area-inset-top, env(safe-area-inset-top));
-  }
-  .safe-bottom {
-    padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+    padding-top: var(--sat);
   }
   .tate {
     writing-mode: vertical-rl;

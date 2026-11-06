@@ -85,7 +85,7 @@ function Body({ a }: { a: Detail }) {
   ].filter(Boolean) as string[];
 
   return (
-    <article className="relative pb-24 md:pb-0">
+    <article className="relative pb-[calc(var(--sab)+6rem)] md:pb-0">
       {/* Soft banner wash, tinted with the poster's own colour */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden md:h-[460px]">
         {a.banner ? (

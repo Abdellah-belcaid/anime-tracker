@@ -80,6 +80,18 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollRestoration />
+      {/* Solid strips behind the phone's status bar and navigation buttons, so content never shows through them
+          when the header and tab bar slide away. Zero height in normal browsers. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-washi"
+        style={{ height: "var(--sat)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[35] bg-washi/95 backdrop-blur md:hidden"
+        style={{ height: "var(--sab)" }}
+      />
       <KatanaSlash />
       <StampWatcher />
       <CommandPalette />
@@ -162,7 +174,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="relative mt-24 border-t border-line pb-24 md:pb-0">
+      <footer className="relative mt-24 border-t border-line pb-[calc(var(--sab)+6.5rem)] md:pb-0">
         <div className="seigaiha absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-50" />
         <div className="shell relative flex flex-col gap-4 py-10 text-sm text-mute md:flex-row md:items-center md:justify-between md:gap-6">
           <div className="flex items-center gap-3">
@@ -180,7 +192,7 @@ export default function Layout() {
               AniList
             </a>
             . Titles and artwork belong to their owners. Not affiliated with AniList or any studio. Your library stays
-            in this browser.{" "}
+            on this device.{" "}
             <Link to="/about" className="underline decoration-line underline-offset-4 hover:text-sumi">
               About and credits
             </Link>
@@ -191,7 +203,8 @@ export default function Layout() {
       {/* Mobile tab bar: floating, with a sliding ink indicator */}
       <nav
         aria-label="Main"
-        className={`safe-bottom fixed inset-x-0 bottom-0 z-40 px-3 pb-2 transition-transform duration-300 md:hidden ${
+        style={{ paddingBottom: "calc(var(--sab) + 0.5rem)" }}
+        className={`fixed inset-x-0 bottom-0 z-40 px-3 transition-transform duration-300 md:hidden ${
           chromeHidden ? "translate-y-[calc(100%-0.5rem)]" : "translate-y-0"
         }`}
       >
@@ -226,7 +239,7 @@ export default function Layout() {
                     <span className="absolute -top-0.5 -right-1 h-2 w-2 animate-pulse rounded-full bg-shu ring-2 ring-kinu" />
                   )}
                 </span>
-                <span className={on ? "font-medium" : ""}>{on ? n.label : n.jp}</span>
+                <span className={on ? "font-medium" : ""}>{n.label}</span>
               </NavLink>
             );
           })}
