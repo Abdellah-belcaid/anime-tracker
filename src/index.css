@@ -1,0 +1,550 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by data-theme on <html> (see src/context/prefs.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Shippori Mincho", "Noto Serif JP", ui-serif, Georgia, serif;
+
+  /* Paper & ink */
+  --color-washi: #f7f4ee;
+  --color-kinu: #fcfaf6;
+  --color-paper: #efe9dd;
+  --color-line: #e4ddcf;
+  --color-sumi: #22201c;
+  --color-sumi-2: #4d4840;
+  --color-mute: #8c857a;
+
+  /* Traditional accents */
+  --color-shu: #c8442c; /* vermilion */
+  --color-shu-soft: #f6e4dd;
+  --color-ai: #2e4c6d; /* indigo */
+  --color-ai-soft: #e2e9f0;
+  --color-matcha: #5f7f45;
+  --color-matcha-soft: #e6ecdd;
+  --color-kincha: #a8772a; /* golden brown */
+  --color-kincha-soft: #f4ead6;
+  --color-nezumi: #7a756d; /* mouse grey */
+  --color-nezumi-soft: #ebe7e1;
+  --color-sakura: #e9b9bc;
+
+  /* Mode-stable colours for text on photos and on solid accents */
+  --color-ink: #1a1814;
+  --color-snow: #fdfbf7;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease both;
+  --animate-pop: pop 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-toast: toast-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-enso: enso 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-draw: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes enso {
+    0% {
+      stroke-dashoffset: 260;
+      opacity: 1;
+    }
+    60% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 260;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-8px) rotate(var(--r, 0deg));
+    }
+  }
+}
+
+/* Keyframes referenced directly by name (outside @theme so Tailwind always emits them) */
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-24deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-8deg);
+  }
+  60% {
+    transform: scale(1.04) rotate(-8deg);
+  }
+  75%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes petal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--o, 0.7);
+  }
+  90% {
+    opacity: var(--o, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--dx, 120px), 110vh, 0) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
+}
+
+@keyframes firefly {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--fx, 60px), -90px);
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  50% {
+    margin-left: 28px;
+  }
+}
+
+/* 墨 Night: sumi ink on black paper */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-washi: #14120f;
+  --color-kinu: #1b1915;
+  --color-paper: #24211c;
+  --color-line: #322e27;
+  --color-sumi: #ede6d8;
+  --color-sumi-2: #c3bbab;
+  --color-mute: #8d8577;
+
+  --color-shu: #e5604a;
+  --color-shu-soft: #3a1d17;
+  --color-ai: #93b1d4;
+  --color-ai-soft: #1c2634;
+  --color-matcha: #9dbb80;
+  --color-matcha-soft: #212a1b;
+  --color-kincha: #d8a85a;
+  --color-kincha-soft: #30271a;
+  --color-nezumi: #aaa398;
+  --color-nezumi-soft: #2a2722;
+  --color-sakura: #c48a8f;
+}
+
+/* Theme switch: reveal the new theme as a spreading ink circle (see prefs.tsx). */
+html.theme-switch::view-transition-old(root),
+html.theme-switch::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-switch::view-transition-old(root) {
+  z-index: 0;
+}
+html.theme-switch::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Poster → detail morph */
+::view-transition-group(poster) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 居合 Iai cut: page changes are revealed by a slanted sword stroke (see KatanaSlash.tsx). */
+:root:not(.theme-switch)::view-transition-old(root) {
+  animation: iai-out 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+:root:not(.theme-switch)::view-transition-new(root) {
+  animation: iai-in 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+::view-transition-old(katana) {
+  display: none;
+}
+::view-transition-new(katana),
+::view-transition-group(katana) {
+  animation: none;
+}
+@keyframes iai-in {
+  from {
+    clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes iai-out {
+  to {
+    opacity: 0.35;
+    transform: translateX(3%);
+  }
+}
+@keyframes katana-sweep {
+  0% {
+    transform: translateX(-12.5vw) rotate(var(--angle));
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(112.5vw) rotate(var(--angle));
+    opacity: 0;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15%,
+  55% {
+    transform: rotate(-14deg) translateY(-4px);
+  }
+  35%,
+  75% {
+    transform: rotate(12deg) translateY(-6px);
+  }
+}
+@keyframes stick-out {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-55%);
+    opacity: 1;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: perspective(900px) rotateX(-88deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes shoji-left {
+  to {
+    transform: translateX(-102%);
+    opacity: 0;
+  }
+}
+@keyframes shoji-right {
+  to {
+    transform: translateX(102%);
+    opacity: 0;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes gleam {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-washi font-sans text-sumi antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: var(--color-shu-soft);
+    color: var(--color-sumi);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ai);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  /* Room for phone status / gesture bars. The Android app injects --safe-area-inset-*; browsers use env(). */
+  .safe-top {
+    padding-top: var(--safe-area-inset-top, env(safe-area-inset-top));
+  }
+  .safe-bottom {
+    padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+  }
+  .tate {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .field {
+    @apply w-full rounded-full border border-line bg-kinu px-4 py-2.5 text-sm text-sumi transition outline-none placeholder:text-mute focus:border-sumi-2/40 focus:ring-4 focus:ring-paper;
+  }
+  .select {
+    @apply appearance-none rounded-full border border-line bg-kinu py-2 pr-9 pl-4 text-sm text-sumi-2 transition outline-none hover:border-sumi-2/30 focus:ring-4 focus:ring-paper;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238c857a' stroke-width='1.6'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition duration-200 select-none disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-ink {
+    @apply bg-sumi text-washi hover:bg-sumi-2 active:scale-[0.98];
+  }
+  .btn-shu {
+    @apply bg-shu text-snow hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-line {
+    @apply border border-line bg-kinu text-sumi-2 hover:border-sumi-2/30 hover:text-sumi active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply text-sumi-2 hover:bg-paper hover:text-sumi;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-kinu px-3 py-1 text-xs text-sumi-2;
+  }
+  .card {
+    @apply rounded-2xl border border-line/80 bg-kinu/80;
+  }
+  .eyebrow {
+    @apply text-[0.68rem] font-medium tracking-[0.28em] text-mute uppercase;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-paper;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-kinu) 70%, transparent),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+  @keyframes shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* 青海波 seigaiha wave pattern */
+  .seigaiha {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cdefs%3E%3Cg id='s'%3E%3Ccircle r='24' fill='%23f7f4ee' stroke='%23d9cfbd' stroke-width='1'/%3E%3Ccircle r='17' fill='none' stroke='%23d9cfbd' stroke-width='1'/%3E%3Ccircle r='10' fill='none' stroke='%23d9cfbd' stroke-width='1'/%3E%3Ccircle r='3.5' fill='none' stroke='%23d9cfbd' stroke-width='1'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' x='0' y='0'/%3E%3Cuse href='%23s' x='48' y='0'/%3E%3Cuse href='%23s' x='24' y='12'/%3E%3Cuse href='%23s' x='0' y='24'/%3E%3Cuse href='%23s' x='48' y='24'/%3E%3C/svg%3E");
+    background-size: 48px 24px;
+  }
+  [data-theme="dark"] .seigaiha {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cdefs%3E%3Cg id='s'%3E%3Ccircle r='24' fill='%2314120f' stroke='%232f2a23' stroke-width='1'/%3E%3Ccircle r='17' fill='none' stroke='%232f2a23' stroke-width='1'/%3E%3Ccircle r='10' fill='none' stroke='%232f2a23' stroke-width='1'/%3E%3Ccircle r='3.5' fill='none' stroke='%232f2a23' stroke-width='1'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' x='0' y='0'/%3E%3Cuse href='%23s' x='48' y='0'/%3E%3Cuse href='%23s' x='24' y='12'/%3E%3Cuse href='%23s' x='0' y='24'/%3E%3Cuse href='%23s' x='48' y='24'/%3E%3C/svg%3E");
+  }
+
+  /* Fades sections in as they scroll into view (no JS; skipped where unsupported). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .reveal-line {
+      transform-origin: left;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
+  }
+
+  /* Masked line that slides up into place (hero heading). */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line-mask > span {
+    display: block;
+    animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 障子 shoji paper screen with a kumiko lattice */
+  .shoji {
+    background-color: var(--color-kinu);
+    background-image:
+      linear-gradient(var(--color-line) 2px, transparent 2px),
+      linear-gradient(90deg, var(--color-line) 2px, transparent 2px);
+    background-size: 25% 16.66%;
+    border: 6px solid var(--color-sumi-2);
+  }
+
+  /* Diagonal light sweep, like light running along a blade (on hover). */
+  .gleam::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  .group:hover .gleam::after {
+    animation: gleam 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* Pointer-driven 3D tilt; --rx / --ry are set by useTilt(). */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
