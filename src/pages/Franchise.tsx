@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Franchise as FranchiseRecord, type FranchiseKind, type FranchiseMember } from "../db/db";
 import { useLibrary } from "../context/library";
@@ -183,6 +183,7 @@ function AddEntry({ f, onClose }: { f: FranchiseRecord; onClose: () => void }) {
 /** 系譜 One page for a whole franchise: progress, watch order, and every season, movie and special. */
 export default function Franchise() {
   const id = Number(useParams().id);
+  const navigate = useNavigate();
   const f = useLiveQuery(() => db.franchises.get(id), [id]);
   const { map } = useLibrary();
   const toast = useToast();
@@ -260,7 +261,7 @@ export default function Franchise() {
 
       <div className="shell relative py-8">
         <button
-          onClick={() => history.back()}
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/library"))}
           className="inline-flex items-center gap-1 rounded-full bg-washi/70 px-3 py-1.5 text-sm text-sumi-2 backdrop-blur transition hover:text-sumi"
         >
           <IconChevronLeft size={16} /> Back

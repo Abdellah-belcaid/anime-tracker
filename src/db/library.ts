@@ -375,6 +375,9 @@ export function lastBackupAt(): number | null {
 
 const LAST_BACKUP_KEY = "kiroku:lastBackupAt";
 
+/** Days without a backup before the app starts nudging. */
+export const BACKUP_REMINDER_DAYS = 14;
+
 export const backupFileName = () => `kiroku-backup-${new Date().toISOString().slice(0, 10)}.json`;
 
 export async function importBackup(json: string): Promise<number> {

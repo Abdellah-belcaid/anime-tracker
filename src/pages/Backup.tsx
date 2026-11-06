@@ -12,15 +12,13 @@ import {
   lastBackupAt,
   markBackedUp,
   type BackupSummary,
+  BACKUP_REMINDER_DAYS,
 } from "../db/library";
 import { saveTextFile } from "../lib/saveFile";
 import { timeAgo } from "../lib/format";
 import { useToast } from "../context/toast";
 import Modal from "../components/Modal";
 import { IconCheck, IconDownload, IconTrash, IconUpload } from "../components/Icons";
-
-/** Days without a backup before the app starts nudging. */
-export const BACKUP_REMINDER_DAYS = 14;
 
 function Count({ n, label }: { n: number | undefined; label: string }) {
   return (

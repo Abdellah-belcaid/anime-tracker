@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLibrary } from "../context/library";
-import { lastBackupAt } from "../db/library";
-import { BACKUP_REMINDER_DAYS } from "../pages/Backup";
+import { BACKUP_REMINDER_DAYS, lastBackupAt } from "../db/library";
 import { IconX } from "./Icons";
 
 const SNOOZE_KEY = "kiroku:backupSnooze";

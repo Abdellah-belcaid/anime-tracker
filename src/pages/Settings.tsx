@@ -7,6 +7,7 @@ import { alertsSupported, disableAlerts, enableAlerts } from "../lib/airing";
 import { lastBackupAt } from "../db/library";
 import { timeAgo } from "../lib/format";
 import { tap } from "../lib/haptics";
+import { APP_VERSION } from "../lib/version";
 import Switch from "../components/Switch";
 import { Hanko } from "../components/Brand";
 import { IconArrowRight, IconAuto, IconCheck, IconMoon, IconSun } from "../components/Icons";
@@ -310,7 +311,7 @@ export default function Settings() {
             <Hanko size={40} />
             <div className="min-w-0 flex-1">
               <p className="font-serif text-lg">Kiroku 記録</p>
-              <p className="text-xs text-mute">Version {__APP_VERSION__} · data from AniList · made for you</p>
+              <p className="text-xs text-mute">Version {APP_VERSION} · data from AniList · made for you</p>
             </div>
             <Link to="/about" viewTransition className="btn btn-line">
               Credits and privacy
