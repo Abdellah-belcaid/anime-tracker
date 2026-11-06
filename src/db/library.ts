@@ -322,6 +322,61 @@ export async function exportBackup(): Promise<string> {
   return JSON.stringify(backup, null, 2);
 }
 
+/** What's inside a backup file, shown before restoring it. Throws if it isn't a Kiroku backup. */
+export interface BackupSummary {
+  exportedAt: string | null;
+  version: number;
+  shows: number;
+  episodes: number;
+  seals: number;
+  franchises: number;
+  collections: number;
+  /** Shows in the file that aren't on this device yet. */
+  newShows: number;
+}
+
+export async function inspectBackup(json: string): Promise<BackupSummary> {
+  let parsed: Partial<Backup>;
+  try {
+    parsed = JSON.parse(json) as Partial<Backup>;
+  } catch {
+    throw new Error("That file isn't valid JSON.");
+  }
+  if (parsed.app !== "kiroku" || !Array.isArray(parsed.library)) throw new Error("That file isn't a Kiroku backup.");
+  const have = new Set(await db.library.toCollection().primaryKeys());
+  return {
+    exportedAt: parsed.exportedAt ?? null,
+    version: parsed.version ?? 1,
+    shows: parsed.library.length,
+    episodes: parsed.watches?.length ?? 0,
+    seals: parsed.stamps?.length ?? 0,
+    franchises: parsed.franchises?.length ?? 0,
+    collections: parsed.collections?.length ?? 0,
+    newShows: parsed.library.filter((e) => !have.has(e.id)).length,
+  };
+}
+
+/** Remember when the last backup was saved (drives the reminder). Stored outside `meta` so a restore can't rewind it. */
+export function markBackedUp() {
+  try {
+    localStorage.setItem(LAST_BACKUP_KEY, String(Date.now()));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function lastBackupAt(): number | null {
+  try {
+    return Number(localStorage.getItem(LAST_BACKUP_KEY)) || null;
+  } catch {
+    return null;
+  }
+}
+
+const LAST_BACKUP_KEY = "kiroku:lastBackupAt";
+
+export const backupFileName = () => `kiroku-backup-${new Date().toISOString().slice(0, 10)}.json`;
+
 export async function importBackup(json: string): Promise<number> {
   const parsed = JSON.parse(json) as Partial<Backup>;
   if (parsed.app !== "kiroku" || !Array.isArray(parsed.library)) {

@@ -10,6 +10,7 @@ import Omikuji from "../components/Omikuji";
 import ImportDialog from "../components/ImportDialog";
 import FranchiseShelf from "../components/FranchiseShelf";
 import CollectionsBar from "../components/CollectionsBar";
+import BackupNudge from "../components/BackupNudge";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db/db";
 import { EmptyState } from "../components/States";
@@ -191,6 +192,9 @@ export default function Library() {
           </Link>
         </div>
       </header>
+      <div className="mt-6">
+        <BackupNudge />
+      </div>
       {omikuji && <Omikuji onClose={() => setOmikuji(false)} />}
       {importing && <ImportDialog onClose={() => setImporting(false)} />}
 

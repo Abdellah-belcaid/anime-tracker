@@ -33,6 +33,7 @@ const PAGES: Item[] = [
   { key: "p-stamps", label: "Seal book", hint: "Page", jp: "御朱印", to: "/stamps" },
   { key: "p-tiers", label: "Tier list", hint: "Page", jp: "番付", to: "/tiers" },
   { key: "p-review", label: "Year in review", hint: "Page", jp: "年鑑", to: "/review" },
+  { key: "p-backup", label: "Backup and restore", hint: "Page", jp: "保存", to: "/backup" },
   { key: "p-about", label: "About and credits", hint: "Page", jp: "紹介", to: "/about" },
 ];
 

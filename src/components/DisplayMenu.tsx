@@ -2,6 +2,8 @@ import { useCallback, useRef, useState, type MouseEvent } from "react";
 import { usePrefs, type ThemeChoice } from "../context/prefs";
 import { useDismiss } from "../hooks/useDismiss";
 import Switch from "./Switch";
+import { Link } from "react-router-dom";
+import { lastBackupAt } from "../db/library";
 import { useToast } from "../context/toast";
 import { alertsSupported, disableAlerts, enableAlerts } from "../lib/airing";
 import { IconAuto, IconMoon, IconSun } from "./Icons";
@@ -84,7 +86,18 @@ export default function DisplayMenu() {
               </span>
             </Switch>
           )}
-          <p className="mt-2 border-t border-line px-1 pt-3 text-[0.7rem] text-mute">
+          <Link
+            to="/backup"
+            viewTransition
+            onClick={close}
+            className="mt-2 flex items-center justify-between rounded-xl border-t border-line px-1 pt-3 pb-1 text-sm text-sumi-2 hover:text-sumi"
+          >
+            <span>
+              Backup and restore <span className="font-serif text-xs text-mute">保存</span>
+            </span>
+            <span className="text-xs text-mute">{lastBackupAt() ? "→" : "Not backed up"}</span>
+          </Link>
+          <p className="mt-2 px-1 text-[0.7rem] text-mute">
             Press <kbd className="rounded border border-line px-1">Ctrl</kbd>{" "}
             <kbd className="rounded border border-line px-1">K</kbd> anywhere to jump.
           </p>

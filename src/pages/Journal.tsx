@@ -1,18 +1,16 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db/db";
-import { clearAll, exportBackup, importBackup } from "../db/library";
+import { lastBackupAt } from "../db/library";
 import { useLibrary } from "../context/library";
-import { useToast } from "../context/toast";
 import { STATUSES, STATUS_META } from "../lib/status";
 import { number, timeAgo } from "../lib/format";
-import { saveTextFile } from "../lib/saveFile";
 import { EmptyState, SectionHeader } from "../components/States";
 import { useCountUp } from "../hooks/useCountUp";
 import InkHeatmap from "../components/InkHeatmap";
 import { episodesByDay, streaks } from "../lib/stats";
-import { IconDownload, IconTrash, IconUpload } from "../components/Icons";
+import { IconArrowRight } from "../components/Icons";
 
 function Tile({
   jp,
@@ -43,9 +41,6 @@ function Tile({
 
 export default function Journal() {
   const { list } = useLibrary();
-  const toast = useToast();
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
   const activity = useLiveQuery(() => db.activity.orderBy("at").reverse().limit(25).toArray(), []);
   const watches = useLiveQuery(() => db.watches.toArray(), []);
   const stampCount = useLiveQuery(() => db.stamps.count(), []) ?? 0;
@@ -64,40 +59,6 @@ export default function Journal() {
     const scores = Array.from({ length: 10 }, (_, i) => scored.filter((e) => e.score === i + 1).length);
     return { episodes, minutes, mean, byStatus, genres, scores, scoredCount: scored.length };
   }, [list]);
-
-  async function doExport() {
-    try {
-      const how = await saveTextFile(
-        `kiroku-backup-${new Date().toISOString().slice(0, 10)}.json`,
-        await exportBackup(),
-      );
-      toast(how === "shared" ? "Backup ready" : "Backup downloaded");
-    } catch {
-      toast("Backup cancelled");
-    }
-  }
-
-  async function doImport(file: File) {
-    setBusy(true);
-    try {
-      const n = await importBackup(await file.text());
-      toast(`Imported ${n} titles`);
-    } catch (e) {
-      toast(e instanceof Error ? e.message : "Import failed");
-    } finally {
-      setBusy(false);
-      if (fileInput.current) fileInput.current.value = "";
-    }
-  }
-
-  async function doClear() {
-    if (
-      !confirm("Erase your whole library and journal from this browser? Export a backup first if you want to keep it.")
-    )
-      return;
-    await clearAll();
-    toast("Library cleared");
-  }
 
   const days = stats.minutes / 1440;
   const maxGenre = stats.genres[0]?.[1] ?? 1;
@@ -304,34 +265,23 @@ export default function Journal() {
 
       <section className="reveal mt-16">
         <SectionHeader jp="保存" title="Your data" />
-        <div className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
-          <p className="flex-1 text-sm leading-relaxed text-sumi-2">
-            Everything is stored locally in your browser (IndexedDB) — no account needed. Export a backup to move it to
-            another device or keep it safe.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button onClick={doExport} disabled={!list.length} className="btn btn-line">
-              <IconDownload size={16} /> Export
-            </button>
-            <button onClick={() => fileInput.current?.click()} disabled={busy} className="btn btn-line">
-              <IconUpload size={16} /> Import
-            </button>
-            <button
-              onClick={doClear}
-              disabled={!list.length}
-              className="btn btn-ghost text-shu hover:bg-shu-soft hover:text-shu"
-            >
-              <IconTrash size={16} /> Clear
-            </button>
-            <input
-              ref={fileInput}
-              type="file"
-              accept="application/json,.json"
-              className="hidden"
-              onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])}
-            />
+        <Link
+          to="/backup"
+          viewTransition
+          className="card group flex items-center gap-4 p-5 transition hover:border-sumi-2/30 active:scale-[0.99]"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-shu font-serif text-lg text-snow">
+            保
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-medium">Backup and restore</p>
+            <p className="text-sm text-mute">
+              {lastBackupAt() ? `Last backup ${timeAgo(lastBackupAt()!)}` : "No backup yet"} · save your whole notebook
+              to one file, restore it anywhere
+            </p>
           </div>
-        </div>
+          <IconArrowRight size={18} className="text-mute transition group-hover:translate-x-1" />
+        </Link>
       </section>
     </div>
   );
