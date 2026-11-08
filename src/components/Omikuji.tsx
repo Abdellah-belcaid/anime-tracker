@@ -73,6 +73,8 @@ export default function Omikuji({ onClose }: { onClose: () => void }) {
       stick: 1 + Math.floor(Math.random() * 99),
     });
     void bumpMeta("omikujiDraws");
+    // Pon (on the home shrine) drops a fortune slip when you draw one.
+    window.dispatchEvent(new CustomEvent("kiroku:omikuji"));
     setTimeout(() => setPhase("drawn"), 1500);
   }
 

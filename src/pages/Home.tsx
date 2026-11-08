@@ -16,6 +16,7 @@ import { IconArrowRight, IconSearch, IconShuffle, IconStar } from "../components
 import Particles from "../components/Particles";
 import Omikuji from "../components/Omikuji";
 import Tonight from "../components/Tonight";
+import Shrine from "../components/mascots/Shrine";
 import { BushidoMarquee, Kamon, KatanaDivider, ShojiDoors } from "../components/Ornaments";
 
 function Hero({ season }: { season: Anime[] }) {
@@ -303,6 +304,7 @@ export default function Home() {
       <BushidoMarquee />
 
       <div className="shell mt-12 space-y-14 sm:mt-20 sm:space-y-20">
+        <Shrine />
         {continuing.length > 0 && (
           <section className="reveal">
             <SectionHeader

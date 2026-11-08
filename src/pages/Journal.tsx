@@ -9,6 +9,7 @@ import { number, timeAgo } from "../lib/format";
 import { EmptyState, SectionHeader } from "../components/States";
 import { useCountUp } from "../hooks/useCountUp";
 import InkHeatmap from "../components/InkHeatmap";
+import Shrine from "../components/mascots/Shrine";
 import { episodesByDay, streaks } from "../lib/stats";
 import { IconArrowRight } from "../components/Icons";
 
@@ -66,10 +67,13 @@ export default function Journal() {
 
   return (
     <div className="shell py-12">
-      <header className="animate-fade-up">
-        <p className="eyebrow">日誌 · Journal</p>
-        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Your viewing journal</h1>
-        <p className="mt-2 text-sm text-mute">A quiet record of everything you have watched.</p>
+      <header className="flex animate-fade-up flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="eyebrow">日誌 · Journal</p>
+          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Your viewing journal</h1>
+          <p className="mt-2 text-sm text-mute">A quiet record of everything you have watched.</p>
+        </div>
+        {list.length > 0 && <Shrine compact />}
       </header>
 
       {list.length === 0 ? (

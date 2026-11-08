@@ -50,6 +50,7 @@ It runs as a website, and also as an Android app built from the same code. All y
 | **New episodes**                      | "新 +2" badges, a red count on the Library tab, and phone notifications in the Android app                                                                                                         | `lib/airing.ts`, `hooks/useAiringSync.ts`                                                                   |
 | **Themes**                            | Light (washi), dark (sumi ink) or auto, switched with an ink-spread circle                                                                                                                         | `context/prefs.tsx`, `components/DisplayMenu.tsx`                                                           |
 | **Settings and themes** (`/settings`) | Six hand-made themes, each with a light and a dark side (Washi, Sakura, Matcha, Aizome, Kitsunebi, Yuki) plus Seasonal; light/dark/auto; Full or Calm motion; particles; alerts                    | `pages/Settings.tsx`, `styles/palettes.css`, `lib/palettes.ts`, `context/prefs.tsx`                         |
+| **Shrine 社**                         | Three original characters on Home: Mamori's seal wheel turns with every episode, Kitsu the fox and Pon the tanuki react to your day                                                                | `components/mascots/`, `styles/mascots.css`                                                                 |
 | **Tonight**                           | Pick how much time you have and a mood; three suggestions from your shelf first, then AniList                                                                                                      | `components/Tonight.tsx`                                                                                    |
 | **Backup and restore** (`/backup`)    | One-tap backup of the whole notebook, restore with a preview (adds, never deletes), backup reminder, protected erase                                                                               | `pages/Backup.tsx`, `components/BackupNudge.tsx`                                                            |
 | **About** (`/about`)                  | Credits, disclaimer, privacy and license                                                                                                                                                           | `pages/About.tsx`                                                                                           |
@@ -236,6 +237,17 @@ Open it from the moon/sun menu → **All settings**, or by searching "settings".
 - **Notifications** (Android app): new-episode alerts.
 - **Your data**: shortcuts to Backup and to Import.
 - **About**: the app version, credits and privacy.
+
+### The shrine 社: Mamori, Kitsu and Pon
+
+Three original Kiroku characters live on a small shrine stage on the Home page (and Mamori's wheel sits in the Journal header):
+
+- **守 Mamori, the guardian**: a masked shrine keeper with a ringed staff, standing before a halo of eight bushidō seals (義 勇 仁 礼 誠 名 忠 克). **Every episode you log turns the wheel one notch** and lights a seal; at 8 episodes it completes a full turn, flashes, and Mamori salutes. His aura is bright when you've watched today, dims when your streak is about to break, and fades at night.
+- **狐 Kitsu, the fox**, keeps a paper lantern lit, peeks up when a new episode of your show has aired, and hops when you finish a show.
+- **狸 Pon, the tanuki**, guards the sake (mostly from himself), naps in the early afternoon, and drops a fortune slip whenever you draw an omikuji.
+- **Moods**: everyone sleeps from midnight to 6am (with drifting Zzz). Speech bubbles explain what's happening ("新! A new episode of … is out", "The flame dims. One episode keeps your 4-day streak"). **Tap a character** to poke it and hear something new.
+- **Dressed for the theme**: a knitted cap in Yuki, a maple leaf in Kitsunebi, a petal in Sakura, a tea leaf in Matcha, a gold moon in Aizome, a red cord knot in Washi.
+- Animations stop under **Calm** motion and the device's reduce-motion setting; the characters stay.
 
 ### Tonight 今夜
 
@@ -481,6 +493,12 @@ Manual fixes, for when AniList's links are incomplete (for example FMA 2003 ↔ 
 - **Home "For you"**: AniList recommendations from your top-rated / favourite / finished shows, plus `DISCOVER_QUERY` (score > 68, popularity > 8000) in your top 3 genres and top 2 themes. Shows you already have, dismissed ones, and **every member of franchises you've started** are excluded (sequels belong in "Up next").
 - **Anime page**: "Fans also watch" (AniList community picks, re-ranked by your taste) and "Same themes" (discover query with this show's genres you like most plus its top 2 themes), both excluding its own franchise.
 - "Not interested" is stored in `meta.dismissed` (most recent 300), so it's included in backups.
+
+### Shrine mascots
+
+- `components/mascots/Characters.tsx`: the three characters as SVG (`Mamori`, `Kitsu`, `Pon`) plus `Accessory` (theme items). Character colours are fixed; accessories follow the active palette. Parts are tagged `data-part="body|eyes|tail|head|wheel|tile|staff|bottle|lantern-glow|aura|zzz|slip"`.
+- `styles/mascots.css`: idle loops (breathe, blink, tail wag, lantern flicker, aura) and one-shot reactions toggled by classes on the root: `is-sleeping`, `is-cheering`, `is-saluting`, `is-turned`, `is-peeking`, `is-fortune`, `is-poked`. All stop under `[data-motion="calm"]`.
+- `components/mascots/Shrine.tsx`: the wheel angle is `−episodesLogged × 45°` (`WHEEL_SIZE` = 8, from the `watches` table); tiles counter-rotate to stay upright. Reactions fire on live changes only (completed count up → cheer; full turns up → turn; `kiroku:omikuji` window event → fortune). `compact` renders Mamori alone for the Journal.
 
 ### Collections
 
