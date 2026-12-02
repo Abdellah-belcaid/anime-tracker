@@ -292,6 +292,15 @@ export const STATUS: Record<string, string> = {
   CANCELLED: "Cancelled",
   HIATUS: "On hiatus",
 };
+/** Only https links from AniList are rendered, so a bad URL scheme can never run script. */
+const isHttps = (url: string) => {
+  try {
+    return new URL(url).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 const pretty = (s: string | null) =>
   s
     ? s
@@ -379,7 +388,9 @@ export function toDetail(m: RawDetail): AnimeDetail {
       .slice(0, 8)
       .map((t) => t.name),
     trailer: m.trailer,
-    streaming: m.externalLinks.filter((l) => l.type === "STREAMING").map((l) => ({ name: l.site, url: l.url })),
+    streaming: m.externalLinks
+      .filter((l) => l.type === "STREAMING" && isHttps(l.url))
+      .map((l) => ({ name: l.site, url: l.url })),
     characters: m.characters.edges.map((e) => ({
       id: e.node.id,
       name: e.node.name.full,

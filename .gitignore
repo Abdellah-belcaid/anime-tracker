@@ -31,3 +31,11 @@ releases
 # Release signing (secret, never commit; back it up somewhere safe)
 android/keystore/
 android/keystore.properties
+*.jks
+*.keystore
+
+# Local secrets and personal backups
+.env
+.env.*
+!.env.example
+kiroku-backup-*.json

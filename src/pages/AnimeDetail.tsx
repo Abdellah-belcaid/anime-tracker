@@ -278,7 +278,7 @@ function Body({ a }: { a: Detail }) {
               </section>
             )}
 
-            {a.trailer?.site === "youtube" && (
+            {a.trailer?.site === "youtube" && /^[w-]{11}$/.test(a.trailer.id) && (
               <section className="reveal">
                 <SectionHeader jp="予告編" title="Trailer" />
                 <div className="aspect-video overflow-hidden rounded-xl bg-sumi ring-1 ring-line">
