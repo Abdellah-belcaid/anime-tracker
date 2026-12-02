@@ -109,5 +109,5 @@ console.log(`
   SHA-256 ${sha}
 
   Next: install it on your phone (over the previous release), then
-  git commit -am "Release ${version}" and upload the APK to Drive (Personal/Kiroku/APK).
+  git commit -am "chore: release ${version}" and keep a copy of the APK.
 `);

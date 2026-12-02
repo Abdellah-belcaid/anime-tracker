@@ -138,8 +138,8 @@ export default function Backup() {
         </div>
         <p className="mt-5 text-xs leading-relaxed text-mute">
           {native
-            ? "On your phone, Save opens the share menu: choose Google Drive (Personal/Kiroku/Backups) or Files to keep it."
-            : "In the browser, the file goes to your Downloads folder. Copy it to Google Drive (Personal/Kiroku/Backups) to keep it safe."}
+            ? "On your phone, Save opens the share menu: choose Google Drive, Files or another app to keep it."
+            : "In the browser, the file goes to your Downloads folder. Copy it to cloud storage or another device to keep it safe."}
         </p>
       </section>
 
